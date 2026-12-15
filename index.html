@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI IPS Kelas VII - SMPS YPK PNIEL PAAM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk nuansa edukatif yang ramah -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti untuk efek perayaan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef3c7 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi melayang lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        /* Sembunyikan scrollbar horizontal pada menu stepper HP agar tetap bersih */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom Scrollbar Vertikal */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        /* Styling khusus tombol interaktif ramah sentuhan (Touch-friendly) */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+            touch-action: manipulation;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Custom Toast / Message Box (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Modal Konfirmasi -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-4 border-sky-100 transform transition-all scale-100">
+            <div id="modal-icon" class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3 id="modal-title" class="text-xl font-bold text-center text-slate-800 mb-2">Konfirmasi</h3>
+            <p id="modal-message" class="text-slate-600 text-center text-sm mb-6 leading-relaxed">Pesan konfirmasi di sini.</p>
+            <div id="modal-actions" class="flex gap-3 justify-center">
+                <button id="modal-cancel" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">Batal</button>
+                <button id="modal-confirm" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold transition shadow-md">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HALAMAN COVER (DEPAN)                                              -->
+    <!-- ===================================================================== -->
+    <section id="view-cover" class="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+        <!-- Header Sekolah -->
+        <header class="card-glass rounded-3xl p-4 sm:p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border-b-4 border-sky-500">
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-1.5 shadow-md border-2 border-sky-200 flex-shrink-0 overflow-hidden">
+                    <img src="https://i.ibb.co.com/d4nR41HC/download-9-1.jpg" 
+                         alt="Logo SMPS YPK PNIEL PAAM" 
+                         onerror="this.src='https://placehold.co/150x150/0284c7/ffffff?text=YPK+PNIEL'"
+                         class="w-full h-full object-contain rounded-xl">
+                </div>
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold tracking-wider uppercase mb-1">
+                        Media Pembelajaran Interaktif (MPI)
+                    </span>
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-sky-900 tracking-tight">
+                        SMPS YPK PNIEL PAAM
+                    </h2>
+                    <p class="text-sm text-slate-600 font-medium">Mata Pelajaran: Ilmu Pengetahuan Sosial (IPS) • Kelas VII / Fase D</p>
+                </div>
+            </div>
+            <!-- Status Koneksi Cloud -->
+            <div id="cloud-status" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Sistem Terhubung</span>
+            </div>
+        </header>
+
+        <!-- Konten Utama Cover -->
+        <main class="my-6 sm:my-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <!-- Kolom Kiri: Judul Materi & Tombol Login -->
+            <div class="lg:col-span-7 card-glass rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden">
+                <!-- Dekorasi Latar -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-sky-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-2xl bg-amber-100 text-amber-800 font-bold text-sm mb-4">
+                        <i class="fas fa-book-open"></i>
+                        <span>Materi Pokok IPS</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight mb-4">
+                        Peran Anggota Keluarga dalam Kehidupan yang <span class="text-sky-600 underline decoration-amber-400 decoration-4 underline-offset-4">Harmonis</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg mb-8 leading-relaxed">
+                        Mari belajar bersama dengan cara yang seru! Pahami peran setiap anggota keluarga, bermain game edukasi bergambar, dan uji pemahamanmu.
+                    </p>
+
+                    <!-- Tombol Login Peserta Didik & Guru (Adaptif untuk HP, Tablet, PC) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                        <button onclick="openStudentLoginModal()" class="btn-3d group flex items-center justify-start sm:justify-center gap-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold py-4 px-5 sm:px-6 rounded-2xl text-base sm:text-lg shadow-lg min-h-[64px]">
+                            <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xs font-normal text-sky-100">Masuk Belajar</div>
+                                <div class="leading-tight">Login Peserta Didik</div>
+                            </div>
+                        </button>
+
+                        <button onclick="openTeacherLoginModal()" class="btn-3d group flex items-center justify-start sm:justify-center gap-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-4 px-5 sm:px-6 rounded-2xl text-base sm:text-lg shadow-lg min-h-[64px]">
+                            <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-xs font-normal text-amber-100">Khusus Pengajar</div>
+                                <div class="leading-tight">Login Guru</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Ilustrasi Keluarga & Profil Guru Pembuat MPI -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <!-- Kartu Ilustrasi SVG Keluarga Harmonis -->
+                <div class="card-glass rounded-3xl p-6 shadow-xl text-center relative overflow-hidden">
+                    <div class="animate-float mx-auto max-w-[260px]">
+                        <!-- Ilustrasi Keluarga Harmonis SVG -->
+                        <svg viewBox="0 0 320 200" class="w-full h-auto drop-shadow-md">
+                            <!-- Latar Rumah -->
+                            <path d="M40 100 L160 20 L280 100 L280 185 L40 185 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M25 105 L160 12 L295 105" fill="none" stroke="#ea580c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Hati di atas rumah -->
+                            <path d="M160 58 C153 48, 138 52, 138 64 C138 76, 160 88, 160 88 C160 88, 182 76, 182 64 C182 52, 167 48, 160 58 Z" fill="#ef4444"/>
+                            <!-- Ayah -->
+                            <circle cx="105" cy="115" r="18" fill="#fdba74"/>
+                            <path d="M87 110 Q105 90 123 110" fill="#1e293b"/>
+                            <circle cx="100" cy="114" r="2" fill="#1e293b"/>
+                            <circle cx="110" cy="114" r="2" fill="#1e293b"/>
+                            <path d="M100 121 Q105 126 110 121" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M82 185 L87 138 L123 138 L128 185 Z" fill="#0284c7"/>
+                            <!-- Ibu -->
+                            <circle cx="215" cy="118" r="17" fill="#fdba74"/>
+                            <path d="M196 122 Q196 95 215 95 Q234 95 234 122" fill="#475569"/>
+                            <circle cx="210" cy="117" r="2" fill="#1e293b"/>
+                            <circle cx="220" cy="117" r="2" fill="#1e293b"/>
+                            <path d="M210 123 Q215 128 220 123" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M193 185 L199 140 L231 140 L237 185 Z" fill="#ec4899"/>
+                            <!-- Anak Laki-laki -->
+                            <circle cx="143" cy="138" r="13" fill="#fdba74"/>
+                            <path d="M130 134 Q143 120 156 134" fill="#0f172a"/>
+                            <circle cx="139" cy="137" r="1.5" fill="#1e293b"/>
+                            <circle cx="147" cy="137" r="1.5" fill="#1e293b"/>
+                            <path d="M139 142 Q143 146 147 142" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M128 185 L132 154 L154 154 L158 185 Z" fill="#10b981"/>
+                            <!-- Anak Perempuan -->
+                            <circle cx="177" cy="140" r="13" fill="#fdba74"/>
+                            <circle cx="163" cy="134" r="5" fill="#334155"/>
+                            <circle cx="191" cy="134" r="5" fill="#334155"/>
+                            <circle cx="173" cy="139" r="1.5" fill="#1e293b"/>
+                            <circle cx="181" cy="139" r="1.5" fill="#1e293b"/>
+                            <path d="M173 144 Q177 148 181 144" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M162 185 L166 156 L188 156 L192 185 Z" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <p class="text-sm font-bold text-sky-900 mt-2">"Keluarga yang saling menghormati adalah awal dari masyarakat yang damai"</p>
+                </div>
+
+                <!-- Kartu Profil Guru Pembuat MPI -->
+                <div class="card-glass rounded-3xl p-5 shadow-xl border-l-8 border-amber-500 flex items-center gap-4">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-4 border-amber-200 shadow-md flex-shrink-0 bg-amber-50">
+                        <img src="https://i.ibb.co.com/WNHsrgqF/httpsibb-co-com-R4-J5g4k-R.jpg" 
+                             alt="Ibu Guru Olga Decy, S.Pd" 
+                             onerror="this.src='https://placehold.co/200x200/f59e0b/ffffff?text=Ibu+Olga'"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-1">
+                            Guru Pembuat MPI
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Ibu Olga Decy, S.Pd</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Guru Mata Pelajaran IPS • SMPS YPK PNIEL PAAM</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Cover -->
+        <footer class="text-center text-xs sm:text-sm text-slate-500 py-2">
+            &copy; 2026 SMPS YPK PNIEL PAAM • Media Pembelajaran Interaktif IPS Kelas VII Fase D
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LOGIN PESERTA DIDIK & LOGIN GURU                                -->
+    <!-- ===================================================================== -->
+    <!-- Modal Login Siswa -->
+    <div id="student-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-sky-200 relative">
+            <button onclick="closeModals()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-center text-slate-800 mb-1">Halo, Peserta Didik!</h3>
+            <p class="text-slate-500 text-center text-sm mb-6">Masukkan nama lengkapmu sebelum mulai belajar ya.</p>
+            
+            <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap Siswa</label>
+                    <input type="text" id="student-name-input" required placeholder="Contoh: Yohanes Wambrauw" 
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-base font-medium">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">Kelas</label>
+                    <input type="text" id="student-class-input" value="Kelas VII (Fase D)" readonly 
+                           class="w-full px-4 py-3 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-600 text-sm font-semibold">
+                </div>
+                <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-lg shadow-lg mt-2">
+                    Mulai Belajar Sekarang <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Login Guru (PIN 2233) -->
+    <div id="teacher-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-200 relative">
+            <button onclick="closeModals()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-center text-slate-800 mb-1">Portal Guru</h3>
+            <p class="text-slate-500 text-center text-sm mb-6">Masukkan PIN Keamanan Guru untuk melihat progres dan nilai peserta didik.</p>
+            
+            <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5 text-center">Masukkan 4 Digit PIN Guru</label>
+                    <input type="password" id="teacher-pin-input" maxlength="4" required placeholder="••••" inputmode="numeric"
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none text-center text-2xl tracking-[0.5em] font-bold">
+                </div>
+                <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg shadow-lg">
+                    Masuk ke Dasbor Guru <i class="fas fa-sign-in-alt ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HALAMAN DASHBOARD PESERTA DIDIK (ALUR PEMBELAJARAN)                -->
+    <!-- ===================================================================== -->
+    <section id="view-student" class="hidden min-h-screen flex flex-col">
+        <!-- Navbar Atas Siswa (Responsif HP, Tablet, Laptop/PC) -->
+        <nav class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-40 border-b-2 border-sky-100">
+            <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+                <!-- Baris Atas di HP: Tombol Home + Nama Siswa -->
+                <div class="flex items-center justify-between md:justify-start gap-3">
+                    <button onclick="goHome()" class="btn-3d flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm min-h-[42px]">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </button>
+                    <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-100">
+                        <i class="fas fa-user-circle text-sky-600 text-base"></i>
+                        <div>
+                            <div class="text-[10px] text-slate-500 font-semibold leading-none">Peserta Didik</div>
+                            <div id="display-student-name" class="text-xs sm:text-sm font-bold text-sky-900 truncate max-w-[160px] sm:max-w-[220px]">Nama Siswa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stepper Navigasi Alur Belajar (Mudah digeser di HP & rapi di Tablet/PC) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 pb-1.5 md:pb-1">
+                    <button onclick="switchStudentTab('tujuan')" id="tab-btn-tujuan" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-sky-600 text-white min-h-[38px]">
+                        1. Tujuan
+                    </button>
+                    <i class="fas fa-chevron-right text-slate-300 text-xs flex-shrink-0"></i>
+                    <button onclick="switchStudentTab('awal')" id="tab-btn-awal" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[38px]">
+                        2. Asesmen Awal
+                    </button>
+                    <i class="fas fa-chevron-right text-slate-300 text-xs flex-shrink-0"></i>
+                    <button onclick="switchStudentTab('materi')" id="tab-btn-materi" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[38px]">
+                        3. Materi
+                    </button>
+                    <i class="fas fa-chevron-right text-slate-300 text-xs flex-shrink-0"></i>
+                    <button onclick="switchStudentTab('game')" id="tab-btn-game" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[38px]">
+                        4. Game Edukasi
+                    </button>
+                    <i class="fas fa-chevron-right text-slate-300 text-xs flex-shrink-0"></i>
+                    <button onclick="switchStudentTab('akhir')" id="tab-btn-akhir" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[38px]">
+                        5. Asesmen Akhir
+                    </button>
+                    <i class="fas fa-chevron-right text-slate-300 text-xs flex-shrink-0"></i>
+                    <button onclick="switchStudentTab('refleksi')" id="tab-btn-refleksi" class="step-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 min-h-[38px]">
+                        6. Refleksi
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Kontainer Konten Tab Siswa -->
+        <main class="flex-1 max-w-5xl w-full mx-auto p-3.5 sm:p-6 lg:p-8">
+
+            <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+            <div id="student-tab-tujuan" class="student-tab space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-sky-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase">Langkah 1 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Tujuan Pembelajaran</h2>
+                            <p class="text-slate-600 text-sm">IPS Kelas VII / Fase D • Materi: Peran Anggota Keluarga dalam Kehidupan yang Harmonis</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-700 font-medium mb-6 text-base">Setelah mempelajari materi melalui media ini, peserta didik diharapkan mampu:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <!-- TP 1 -->
+                        <div class="bg-gradient-to-br from-sky-50 to-blue-50 border-2 border-sky-200 rounded-2xl p-5 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-sky-600 text-white font-bold text-xl flex items-center justify-center mb-4 shadow">1</div>
+                            <h3 class="font-bold text-lg text-sky-950 mb-2">Saling Menghormati</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Peserta didik <strong>memahami pentingnya saling menghormati</strong> setiap anggota keluarga dalam kehidupan sehari-hari.
+                            </p>
+                        </div>
+                        <!-- TP 2 -->
+                        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl p-5 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-bold text-xl flex items-center justify-center mb-4 shadow">2</div>
+                            <h3 class="font-bold text-lg text-emerald-950 mb-2">Mengaplikasikan Fungsi</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Peserta didik <strong>dapat mengaplikasikan fungsi dirinya</strong> sebagai anggota keluarga dengan penuh tanggung jawab.
+                            </p>
+                        </div>
+                        <!-- TP 3 -->
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-2xl p-5 shadow-sm">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500 text-white font-bold text-xl flex items-center justify-center mb-4 shadow">3</div>
+                            <h3 class="font-bold text-lg text-amber-950 mb-2">Merefleksi Peran</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Peserta didik <strong>bisa merefleksi peran fungsi setiap anggota keluarga</strong> demi terciptanya keluarga harmonis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-4 pt-4 border-t border-slate-200">
+                        <button onclick="goHome()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm flex items-center gap-2">
+                            <i class="fas fa-home"></i> Kembali ke Cover
+                        </button>
+                        <button onclick="switchStudentTab('awal')" class="btn-3d px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base flex items-center gap-2 shadow-lg">
+                            <span>Lanjut ke Asesmen Awal</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ASESMEN AWAL (5 STUDI KASUS DENGAN FEEDBACK) -->
+            <div id="student-tab-awal" class="student-tab hidden space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-purple-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold uppercase">Langkah 2 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Asesmen Awal (Studi Kasus)</h2>
+                            <p class="text-slate-600 text-sm">Ayo baca 5 cerita singkat di bawah ini dan pilih sikap terbaikmu. Kamu akan langsung mendapat tanggapan!</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+
+                    <!-- Kontainer Soal Studi Kasus -->
+                    <div id="asesmen-awal-container" class="space-y-6"></div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-4 pt-6 mt-6 border-t border-slate-200">
+                        <button onclick="switchStudentTab('tujuan')" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">
+                            <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="saveAsesmenAwalAndNext()" class="btn-3d px-6 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-base flex items-center gap-2 shadow-lg">
+                            <span>Simpan & Lanjut ke Materi</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: MATERI PELAJARAN (VISUAL & RAMAH LITERASI) -->
+            <div id="student-tab-materi" class="student-tab hidden space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-emerald-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Langkah 3 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Peran Anggota Keluarga dalam Kehidupan yang Harmonis</h2>
+                            <p class="text-slate-600 text-sm">Klik kartu setiap anggota keluarga untuk melihat tugas dan perannya!</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                    </div>
+
+                    <!-- Konsep Utama Keluarga Harmonis -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="text-4xl bg-white p-3 rounded-2xl shadow-sm">🏡</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-amber-900">Apa itu Keluarga Harmonis?</h3>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed mt-1">
+                                Keluarga harmonis adalah keluarga yang hidup rukun, damai, saling menyayangi, dan saling menghormati. Keharmonisan terwujud jika <strong>Ayah, Ibu, dan Anak</strong> menjalankan peran dan tugasnya masing-masing dengan senang hati.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Interaktif Peran Anggota Keluarga -->
+                    <h3 class="font-bold text-xl text-slate-800 mb-4 flex items-center gap-2">
+                        <i class="fas fa-users text-emerald-600"></i> Mengenal Peran Setiap Anggota Keluarga:
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                        <!-- Kartu Ayah -->
+                        <div class="bg-white rounded-2xl border-2 border-sky-200 p-5 shadow-md hover:shadow-lg transition">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-3xl">👨🏽</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-sky-900">Peran Ayah</h4>
+                                    <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-md">Kepala Keluarga</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-sky-500 mt-1"></i> <span>Mencari nafkah untuk memenuhi kebutuhan keluarga.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-sky-500 mt-1"></i> <span>Melindungi dan menjaga keamanan seluruh anggota keluarga.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-sky-500 mt-1"></i> <span>Menjadi teladan yang baik dan membimbing anak-anak.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Kartu Ibu -->
+                        <div class="bg-white rounded-2xl border-2 border-pink-200 p-5 shadow-md hover:shadow-lg transition">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-pink-100 flex items-center justify-center text-3xl">👩🏽</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-pink-900">Peran Ibu</h4>
+                                    <span class="text-xs font-semibold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-md">Pendamping & Pengatur</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-pink-500 mt-1"></i> <span>Mengurus kebutuhan rumah tangga dan mengatur keuangan keluarga.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-pink-500 mt-1"></i> <span>Merawat, mendidik, dan memberi kasih sayang kepada anak.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-pink-500 mt-1"></i> <span>Mendampingi ayah dalam mengambil keputusan keluarga.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Kartu Anak -->
+                        <div class="bg-white rounded-2xl border-2 border-emerald-200 p-5 shadow-md hover:shadow-lg transition">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl">🧒🏽👧🏽</div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-emerald-900">Peran Anak</h4>
+                                    <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Anggota Keluarga</span>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Menghormati, menyayangi, dan mematuhi nasihat orang tua.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Rajin belajar di sekolah maupun di rumah.</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Membantu pekerjaan rumah (menyapu, merapikan tempat tidur) dan rukun dengan saudara.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 4 Kunci Keluarga Harmonis -->
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 mb-6">
+                        <h3 class="font-bold text-lg text-sky-900 mb-3"><i class="fas fa-key text-amber-500 mr-2"></i>4 Kunci Menjaga Keharmonisan Keluarga:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm text-center">
+                                <div class="text-2xl mb-1">🤝</div>
+                                <div class="font-bold text-sm text-slate-800">Saling Menghormati</div>
+                                <p class="text-xs text-slate-600 mt-1">Berbicara sopan kepada orang tua dan menyayangi adik/kakak.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm text-center">
+                                <div class="text-2xl mb-1">🗣️</div>
+                                <div class="font-bold text-sm text-slate-800">Komunikasi Terbuka</div>
+                                <p class="text-xs text-slate-600 mt-1">Bercerita dan berdiskusi jika ada masalah di rumah atau sekolah.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm text-center">
+                                <div class="text-2xl mb-1">🧹</div>
+                                <div class="font-bold text-sm text-slate-800">Bekerja Sama</div>
+                                <p class="text-xs text-slate-600 mt-1">Gotong royong membersihkan rumah agar terasa nyaman.</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm text-center">
+                                <div class="text-2xl mb-1">🙏</div>
+                                <div class="font-bold text-sm text-slate-800">Saling Memaafkan</div>
+                                <p class="text-xs text-slate-600 mt-1">Segera meminta maaf jika berbuat salah dan tidak bertengkar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-4 pt-4 border-t border-slate-200">
+                        <button onclick="switchStudentTab('awal')" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">
+                            <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+                        <button onclick="markMaterialReadAndNext()" class="btn-3d px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base flex items-center gap-2 shadow-lg">
+                            <span>Ayo Bermain Game Edukasi!</span>
+                            <i class="fas fa-gamepad"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: GAME EDUKASI BERGAMBAR ("RUMAH HARMONI") -->
+            <div id="student-tab-game" class="student-tab hidden space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-amber-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase">Langkah 4 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Game Edukasi: Misi Rumah Harmoni 🏡</h2>
+                            <p class="text-slate-600 text-sm">Bantu keluarga di layar menjalankan perannya! Pilih kartu tindakan yang tepat untuk setiap situasi bergambar.</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-amber-50 px-4 py-2.5 rounded-2xl border-2 border-amber-200">
+                            <i class="fas fa-star text-amber-500 text-2xl"></i>
+                            <div>
+                                <div class="text-xs text-slate-500 font-bold">Skor Game</div>
+                                <div id="game-score-display" class="text-xl font-bold text-amber-700">0 / 100</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Area Permainan -->
+                    <div id="game-arena" class="bg-gradient-to-b from-sky-100 via-blue-50 to-amber-50 rounded-3xl p-5 sm:p-8 border-4 border-white shadow-inner">
+                        <!-- Konten Game dirender lewat JS -->
+                    </div>
+
+                    <div class="flex flex-wrap justify-between items-center gap-4 pt-6 mt-6 border-t border-slate-200">
+                        <button onclick="switchStudentTab('materi')" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">
+                            <i class="fas fa-arrow-left mr-1"></i> Baca Materi Lagi
+                        </button>
+                        <button onclick="switchStudentTab('akhir')" class="btn-3d px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base flex items-center gap-2 shadow-lg">
+                            <span>Lanjut ke Asesmen Akhir</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: ASESMEN AKHIR (10 SOAL PILIHAN GANDA RAMAH LITERASI/NUMERASI) -->
+            <div id="student-tab-akhir" class="student-tab hidden space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-blue-600">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase">Langkah 5 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Asesmen Akhir</h2>
+                            <p class="text-slate-600 text-sm">Jawablah 10 pertanyaan pilihan ganda di bawah ini dengan teliti berdasarkan materi yang telah dipelajari.</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+
+                    <!-- Banner Hasil Jika Sudah Dikirim -->
+                    <div id="akhir-result-banner" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl font-bold shadow">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-emerald-950">Asesmen Akhir Telah Dikirim!</h3>
+                                <p class="text-sm text-emerald-800">Jawabanmu sudah tersimpan dan dapat dilihat oleh Ibu Guru Olga Decy, S.Pd.</p>
+                            </div>
+                        </div>
+                        <div class="text-center bg-white px-5 py-2.5 rounded-2xl border border-emerald-200 shadow-sm">
+                            <div class="text-xs text-slate-500 font-bold">Nilai Kamu</div>
+                            <div id="akhir-score-badge" class="text-3xl font-bold text-emerald-600">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar 10 Soal Pilihan Ganda -->
+                    <div id="asesmen-akhir-container" class="space-y-6"></div>
+
+                    <!-- Tombol Simpan dan Kirim (Responsif HP & Tablet/PC) -->
+                    <div class="flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-6 mt-8 border-t border-slate-200">
+                        <button onclick="switchStudentTab('game')" class="px-5 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm text-center">
+                            <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+                        </button>
+
+                        <div class="grid grid-cols-2 sm:flex items-center gap-3">
+                            <button onclick="saveAsesmenAkhirDraft()" class="btn-3d px-4 sm:px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow">
+                                <i class="fas fa-save"></i>
+                                <span>Simpan</span>
+                            </button>
+                            <button onclick="confirmSubmitAsesmenAkhir()" class="btn-3d px-4 sm:px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Kirim Jawaban</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: REFLEKSI PENGALAMAN BELAJAR -->
+            <div id="student-tab-refleksi" class="student-tab hidden space-y-6">
+                <div class="card-glass rounded-3xl p-6 sm:p-8 shadow-xl border-t-8 border-pink-500">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-bold uppercase">Langkah 6 dari 6</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Refleksi Pengalaman Belajar</h2>
+                            <p class="text-slate-600 text-sm">Ceritakan perasaan dan pengalaman belajarmu hari ini pada materi Peran Anggota Keluarga.</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+
+                    <form onsubmit="submitRefleksi(event)" class="space-y-6">
+                        <!-- Pilihan Perasaan (Emoji) -->
+                        <div>
+                            <label class="block font-bold text-slate-800 mb-3">1. Bagaimana perasaanmu setelah mempelajari materi ini?</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="refleksi-mood" value="Sangat Senang & Paham" class="peer sr-only" required>
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-pink-500 peer-checked:bg-pink-50 text-center transition hover:bg-slate-50">
+                                        <div class="text-3xl mb-1">😄</div>
+                                        <div class="text-xs font-bold text-slate-700">Sangat Senang</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="refleksi-mood" value="Senang & Terbantu" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-pink-500 peer-checked:bg-pink-50 text-center transition hover:bg-slate-50">
+                                        <div class="text-3xl mb-1">🙂</div>
+                                        <div class="text-xs font-bold text-slate-700">Senang</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="refleksi-mood" value="Biasa Saja" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-pink-500 peer-checked:bg-pink-50 text-center transition hover:bg-slate-50">
+                                        <div class="text-3xl mb-1">😐</div>
+                                        <div class="text-xs font-bold text-slate-700">Biasa Saja</div>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="refleksi-mood" value="Masih Perlu Bimbingan" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-pink-500 peer-checked:bg-pink-50 text-center transition hover:bg-slate-50">
+                                        <div class="text-3xl mb-1">🤔</div>
+                                        <div class="text-xs font-bold text-slate-700">Perlu Belajar Lagi</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan Refleksi 2 -->
+                        <div>
+                            <label class="block font-bold text-slate-800 mb-2">2. Bagian mana yang paling kamu sukai dari pembelajaran hari ini? (Materi / Game / Studi Kasus)</label>
+                            <input type="text" id="refleksi-bagian" required placeholder="Tuliskan bagian yang paling kamu sukai..." 
+                                   class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-pink-500 focus:outline-none text-sm">
+                        </div>
+
+                        <!-- Pertanyaan Refleksi 3 -->
+                        <div>
+                            <label class="block font-bold text-slate-800 mb-2">3. Kebiasaan baik apa yang akan kamu lakukan di rumah mulai hari ini agar keluargamu semakin harmonis?</label>
+                            <textarea id="refleksi-aksi" rows="3" required placeholder="Contoh: Saya akan rajin membantu ibu menyapu rumah dan menghormati orang tua..." 
+                                      class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-pink-500 focus:outline-none text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-4 pt-4 border-t border-slate-200">
+                            <button type="button" onclick="switchStudentTab('akhir')" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">
+                                <i class="fas fa-arrow-left mr-1"></i> Sebelumnya
+                            </button>
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn-3d px-6 py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-base flex items-center gap-2 shadow-lg">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Simpan Refleksi & Selesai</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. HALAMAN DASHBOARD GURU (PROGRESS & NILAI PESERTA DIDIK)            -->
+    <!-- ===================================================================== -->
+    <section id="view-teacher" class="hidden min-h-screen flex flex-col">
+        <!-- Navbar Guru -->
+        <nav class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+            <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="btn-3d flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-sm">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </button>
+                    <div>
+                        <h2 class="font-bold text-base sm:text-lg text-amber-400">Dasbor Pemantauan Guru</h2>
+                        <p class="text-xs text-slate-300">Ibu Olga Decy, S.Pd • SMPS YPK PNIEL PAAM</p>
+                    </div>
+                </div>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700">
+                    <i class="fas fa-sign-out-alt mr-1"></i> Keluar
+                </button>
+            </div>
+        </nav>
+
+        <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+            <!-- Ringkasan Statistik -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="card-glass rounded-3xl p-5 shadow-md border-l-8 border-sky-500">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Total Peserta Didik Login</div>
+                    <div id="stat-total-students" class="text-3xl font-bold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="card-glass rounded-3xl p-5 shadow-md border-l-8 border-emerald-500">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Selesai Asesmen Akhir</div>
+                    <div id="stat-completed-students" class="text-3xl font-bold text-emerald-600 mt-1">0</div>
+                </div>
+                <div class="card-glass rounded-3xl p-5 shadow-md border-l-8 border-amber-500">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Rata-Rata Nilai Akhir</div>
+                    <div id="stat-avg-score" class="text-3xl font-bold text-amber-600 mt-1">0</div>
+                </div>
+            </div>
+
+            <!-- Tabel Progres Peserta Didik (Mendukung Tampilan Kartu di HP & Tabel di Tablet/PC) -->
+            <div class="card-glass rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">Daftar Progres & Nilai Peserta Didik</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Data diperbarui secara otomatis saat siswa membuka materi atau mengirim asesmen.</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="teacher-search-input" onkeyup="renderTeacherTable()" placeholder="Cari nama siswa..." 
+                               class="pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-sm w-full">
+                        <i class="fas fa-search absolute left-3.5 top-3.5 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- Tampilan Kartu Khusus Layar HP (< 768px) agar mudah dibaca tanpa geser kanan-kiri -->
+                <div id="teacher-mobile-cards" class="grid grid-cols-1 gap-3.5 md:hidden"></div>
+
+                <!-- Tampilan Tabel untuk Layar Tablet & Laptop/PC (>= 768px) -->
+                <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                                <th class="p-4">No</th>
+                                <th class="p-4">Nama Peserta Didik</th>
+                                <th class="p-4">Status Aktivitas / Progres</th>
+                                <th class="p-4 text-center">Skor Game</th>
+                                <th class="p-4 text-center">Nilai Asesmen Akhir</th>
+                                <th class="p-4">Refleksi Siswa</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body" class="divide-y divide-slate-200 bg-white text-sm">
+                            <!-- Data diisi lewat JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT LOGIKA APLIKASI & INTEGRASI FIRESTORE REAL-TIME                -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. INISIALISASI FIREBASE (Sesuai Aturan Wajib)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mpi-ips-ypk-pniel-paam';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+
+        // Data in-memory sebagai cadangan & state aktif
+        let allStudentsData = {};
+        let currentStudentId = null;
+        let currentStudentRecord = null;
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    isCloudReady = true;
+                    listenToStudentsData();
+                } else {
+                    document.getElementById('cloud-status').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span>Mode Lokal Aktif</span>`;
+                }
+            } catch (error) {
+                console.error("Firebase init info:", error);
+                document.getElementById('cloud-status').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span>Mode Offline</span>`;
+            }
+        }
+
+        // Mendengarkan perubahan data siswa secara real-time untuk Dasbor Guru
+        function listenToStudentsData() {
+            if (!isCloudReady || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'student_progress');
+            onSnapshot(colRef, (snapshot) => {
+                allStudentsData = {};
+                snapshot.forEach((docSnap) => {
+                    allStudentsData[docSnap.id] = docSnap.data();
+                });
+                if (!document.getElementById('view-teacher').classList.contains('hidden')) {
+                    renderTeacherTable();
+                }
+            }, (err) => {
+                console.error("Firestore snapshot error:", err);
+            });
+        }
+
+        // Menyimpan progres siswa ke Firestore
+        async function syncStudentProgress(updates) {
+            if (!currentStudentRecord) return;
+            currentStudentRecord = { ...currentStudentRecord, ...updates, lastUpdated: new Date().toISOString() };
+            allStudentsData[currentStudentId] = currentStudentRecord;
+
+            if (isCloudReady && currentUser && db) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'student_progress', currentStudentId);
+                    await setDoc(docRef, currentStudentRecord, { merge: true });
+                } catch (e) {
+                    console.error("Gagal menyimpan ke cloud:", e);
+                }
+            }
+        }
+
+        // 2. DATA KONTEN PEMBELAJARAN (ASESMEN AWAL, GAME, ASESMEN AKHIR)
+        const asesmenAwalData = [
+            {
+                id: 1,
+                icon: "🍽️",
+                kasus: "Ibu sedang sibuk menyiapkan makan malam di dapur, sementara adik menangis karena mainannya terjatuh. Apa yang sebaiknya kamu lakukan?",
+                options: [
+                    { text: "Pura-pura tidak tahu dan terus bermain HP di kamar.", correct: false, feedback: "Kurang tepat ya. Sebagai anggota keluarga, kita perlu peka dan saling membantu saat ibu sedang sibuk." },
+                    { text: "Segera menenangkan adik dan merapikan mainannya agar ibu terbantu.", correct: true, feedback: "Hebat sekali! Sikapmu menunjukkan kasih sayang kepada adik dan meringankan tugas ibu." },
+                    { text: "Memarahi adik karena berisik.", correct: false, feedback: "Memarahi adik justru membuat suasana rumah tidak nyaman. Lebih baik kita menghiburnya dengan lembut." }
+                ]
+            },
+            {
+                id: 2,
+                icon: "🗣️",
+                kasus: "Ayah baru pulang bekerja dengan wajah lelah. Kamu ingin meminta uang untuk membeli buku sekolah besok. Bagaimana cara menyampaikannya?",
+                options: [
+                    { text: "Menyambut ayah dengan senyum, memberi waktu ayah beristirahat sejenak, lalu berbicara dengan sopan.", correct: true, feedback: "Luar biasa! Menghormati orang tua yang lelah dan berbicara sopan adalah kunci keluarga harmonis." },
+                    { text: "Langsung berteriak meminta uang saat ayah baru membuka pintu.", correct: false, feedback: "Sebaiknya tunggu ayah duduk dan beristirahat sebentar ya, agar komunikasi berjalan baik." },
+                    { text: "Merajuk jika ayah belum langsung memberikan uangnya.", correct: false, feedback: "Kita perlu belajar bersabar dan memahami kondisi orang tua." }
+                ]
+            },
+            {
+                id: 3,
+                icon: "🧹",
+                kasus: "Pada hari Sabtu pagi, keluarga sepakat membersihkan halaman rumah bersama-sama. Bagaimana sikapmu?",
+                options: [
+                    { text: "Tidur sampai siang karena hari libur sekolah.", correct: false, feedback: "Hari libur adalah waktu yang tepat untuk bekerja sama menjaga kebersihan rumah." },
+                    { text: "Ikut menyapu halaman dan membuang sampah dengan senang hati.", correct: true, feedback: "Mantap! Gotong royong membuat pekerjaan cepat selesai dan keluarga semakin akrab." },
+                    { text: "Menyuruh kakak saja yang bekerja.", correct: false, feedback: "Semua anggota keluarga memiliki tanggung jawab menjaga kebersihan rumah." }
+                ]
+            },
+            {
+                id: 4,
+                icon: "📚",
+                kasus: "Orang tua sudah bekerja keras membiayai sekolahmu. Apa tugas utamamu sebagai anak untuk menghargai jerih payah mereka?",
+                options: [
+                    { text: "Rajin belajar, mengerjakan tugas sekolah, dan mematuhi nasihat orang tua.", correct: true, feedback: "Tepat sekali! Belajar dengan tekun adalah wujud tanggung jawab utama seorang pelajar dan anak." },
+                    { text: "Sering membolos agar bisa bermain bersama teman.", correct: false, feedback: "Membolos akan merugikan masa depanmu dan membuat orang tua kecewa." },
+                    { text: "Meminta dibelikan barang mewah setiap minggu.", correct: false, feedback: "Anak yang baik selalu bersyukur dan tidak membebani orang tua." }
+                ]
+            },
+            {
+                id: 5,
+                icon: "🤝",
+                kasus: "Tanpa sengaja kamu menjatuhkan gelas milik kakak hingga pecah. Apa tindakan yang paling jujur dan bertanggung jawab?",
+                options: [
+                    { text: "Menyembunyikan pecahan gelas agar tidak ketahuan.", correct: false, feedback: "Menyembunyikan pecahan gelas berbahaya dan tidak jujur." },
+                    { text: "Menyalahkan kucing atau adik.", correct: false, feedback: "Jangan menyalahkan pihak lain atas kesalahan kita sendiri ya." },
+                    { text: "Segera meminta maaf kepada kakak dan membersihkan pecahan gelas dengan hati-hati.", correct: true, feedback: "Sangat terpuji! Berani mengakui kesalahan dan meminta maaf menjaga kerukunan antar saudara." }
+                ]
+            }
+        ];
+
+        // Data Game Edukasi Bergambar ("Misi Rumah Harmoni")
+        const gameLevels = [
+            {
+                title: "Misi 1: Pagi Hari di Rumah",
+                sceneIcon: "🌅🛏️",
+                story: "Matahari sudah terbit! Kamu baru saja bangun tidur dan bersiap berangkat ke SMPS YPK PNIEL PAAM. Tempat tidurmu masih berantakan.",
+                question: "Apa peranmu sebagai anak sebelum berangkat sekolah?",
+                choices: [
+                    { icon: "🧹", label: "Merapikan tempat tidur sendiri & pamit sopan kepada orang tua", isCorrect: true },
+                    { icon: "🎮", label: "Langsung bermain game dan membiarkan ibu membereskan kasur", isCorrect: false },
+                    { icon: "🏃", label: "Pergi begitu saja tanpa berpamitan", isCorrect: false }
+                ]
+            },
+            {
+                title: "Misi 2: Mengenal Peran Ayah",
+                sceneIcon: "👨🏽💼🏠",
+                story: "Setiap hari ayah bekerja keras mencari nafkah, melindungi keluarga, dan membimbing anak-anak agar tumbuh menjadi anak yang baik.",
+                question: "Sikap terbaik kita untuk menghormati peran ayah adalah...",
+                choices: [
+                    { icon: "🙉", label: "Mengabaikan nasihat ayah", isCorrect: false },
+                    { icon: "🙏", label: "Mendoakan ayah, patuh pada nasihatnya, dan menggunakan uang saku dengan hemat", isCorrect: true },
+                    { icon: "😤", label: "Marah jika keinginan tidak dituruti", isCorrect: false }
+                ]
+            },
+            {
+                title: "Misi 3: Membantu Peran Ibu",
+                sceneIcon: "👩🏽🍲🧺",
+                story: "Setelah selesai makan malam bersama keluarga, banyak piring kotor di meja makan dan ibu terlihat lelah.",
+                question: "Tindakan apa yang membuat suasana rumah menjadi harmonis?",
+                choices: [
+                    { icon: "🍽️", label: "Membantu ibu membawa piring ke dapur dan mencucinya bersama", isCorrect: true },
+                    { icon: "📺", label: "Langsung menonton TV tanpa membereskan piring sendiri", isCorrect: false },
+                    { icon: "😴", label: "Pura-pura mengantuk agar tidak disuruh", isCorrect: false }
+                ]
+            },
+            {
+                title: "Misi 4: Rukun Bersama Saudara",
+                sceneIcon: "👦🏽👧🏽📖",
+                story: "Adikmu kesulitan mengerjakan PR berhitung, sedangkan kamu sudah selesai mengerjakan tugas sekolahmu.",
+                question: "Bagaimana kamu mengaplikasikan peranmu sebagai kakak?",
+                choices: [
+                    { icon: "😜", label: "Mengejek adik karena tidak bisa berhitung", isCorrect: false },
+                    { icon: "✏️", label: "Membimbing dan mengajari adik dengan sabar", isCorrect: true },
+                    { icon: "🚪", label: "Mengunci pintu kamar agar tidak diganggu", isCorrect: false }
+                ]
+            },
+            {
+                title: "Misi 5: Musyawarah Keluarga",
+                sceneIcon: "👨🏽👩🏽🧒🏽💬",
+                story: "Keluarga sedang berdiskusi menentukan kegiatan kerja bakti dan ibadah bersama di akhir pekan.",
+                question: "Bagaimana sikap yang baik saat berdiskusi dalam keluarga?",
+                choices: [
+                    { icon: "🗣️", label: "Memotong pembicaraan orang tua", isCorrect: false },
+                    { icon: "👂", label: "Mendengarkan dengan baik dan menyampaikan pendapat dengan sopan", isCorrect: true },
+                    { icon: "📱", label: "Sibuk bermain ponsel sendiri", isCorrect: false }
+                ]
+            }
+        ];
+
+        // Data Asesmen Akhir (10 Soal Pilihan Ganda - Kalimat singkat, jelas, dan ramah literasi/numerasi)
+        const asesmenAkhirData = [
+            {
+                q: "1. Keluarga yang hidup rukun, damai, dan saling menyayangi disebut keluarga yang ....",
+                opts: ["A. Harmonis", "B. Berjauhan", "C. Sibuk", "D. Bertengkar"],
+                ans: 0
+            },
+            {
+                q: "2. Peran utama ayah sebagai kepala keluarga adalah ....",
+                opts: ["A. Bermain sepanjang hari", "B. Mencari nafkah dan melindungi keluarga", "C. Membiarkan anak tidak sekolah", "D. Menunggu dilayani terus"],
+                ans: 1
+            },
+            {
+                q: "3. Ibu memiliki peran penting di dalam keluarga, salah satunya yaitu ....",
+                opts: ["A. Merawat, mendidik anak, dan mengatur rumah tangga", "B. Memarahi anggota keluarga setiap hari", "C. Tidak peduli dengan kesehatan anak", "D. Melarang anak belajar"],
+                ans: 0
+            },
+            {
+                q: "4. Contoh penerapan peran anak di rumah adalah ....",
+                opts: ["A. Membantah perintah orang tua", "B. Malas belajar dan bangun siang", "C. Menghormati orang tua dan membantu membersihkan rumah", "D. Bertengkar dengan adik"],
+                ans: 2
+            },
+            {
+                q: "5. Jika kita berbuat salah kepada anggota keluarga, sikap yang benar adalah ....",
+                opts: ["A. Bersembunyi di kamar", "B. Menyalahkan orang lain", "C. Segera meminta maaf dengan tulus", "D. Pura-pura lupa"],
+                ans: 2
+            },
+            {
+                q: "6. Di sebuah keluarga terdapat 1 Ayah, 1 Ibu, dan 3 Anak. Jika setiap orang membersihkan 2 bagian rumah saat kerja bakti, berapa jumlah anggota keluarga yang bekerja sama?",
+                opts: ["A. 3 orang", "B. 4 orang", "C. 5 orang", "D. 6 orang"],
+                ans: 2
+            },
+            {
+                q: "7. Cara berbicara yang baik kepada ayah dan ibu adalah menggunakan bahasa yang ....",
+                opts: ["A. Kasar dan keras", "B. Sopan dan lembut", "C. Sambil berteriak", "D. Sambil membuang muka"],
+                ans: 1
+            },
+            {
+                q: "8. Mengapa setiap anggota keluarga harus saling menghormati?",
+                opts: ["A. Agar mendapat hadiah uang", "B. Agar tercipta suasana rumah yang damai dan rukun", "C. Agar ditakuti oleh tetangga", "D. Agar tidak perlu bekerja"],
+                ans: 1
+            },
+            {
+                q: "9. Ketika ibu sedang sakit, peran yang dapat dilakukan oleh ayah dan anak adalah ....",
+                opts: ["A. Merawat ibu dan menggantikan tugas rumah tangga sementara", "B. Pergi bermain ke luar rumah", "C. Membiarkan ibu memasak sendiri", "D. Mengeluh karena makanan belum siap"],
+                ans: 0
+            },
+            {
+                q: "10. Manfaat bekerja sama membersihkan rumah bersama keluarga adalah ....",
+                opts: ["A. Pekerjaan terasa lebih berat", "B. Rumah menjadi kotor", "C. Pekerjaan cepat selesai dan mempererat kasih sayang", "D. Menghabiskan waktu saja"],
+                ans: 2
+            }
+        ];
+
+        // 3. STATE & FUNGSI NAVIGASI HALAMAN
+        let gameCurrentIdx = 0;
+        let gameScore = 0;
+        let gameAnswered = false;
+        let akhirDraftAnswers = {};
+
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-400',
+                error: 'bg-rose-600 text-white border-rose-400',
+                info: 'bg-sky-700 text-white border-sky-400',
+                warning: 'bg-amber-500 text-slate-900 border-amber-300'
+            };
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                info: 'fa-info-circle',
+                warning: 'fa-exclamation-triangle'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-2 ${colors[type]} transform transition-all duration-300 translate-y-0 opacity-100`;
+            toast.innerHTML = `<i class="fas ${icons[type]} text-lg"></i><span class="text-sm font-bold">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        window.openStudentLoginModal = function() {
+            document.getElementById('student-login-modal').classList.remove('hidden');
+            document.getElementById('student-login-modal').classList.add('flex');
+            document.getElementById('student-name-input').focus();
+        };
+
+        window.openTeacherLoginModal = function() {
+            document.getElementById('teacher-login-modal').classList.remove('hidden');
+            document.getElementById('teacher-login-modal').classList.add('flex');
+            document.getElementById('teacher-pin-input').value = '';
+            document.getElementById('teacher-pin-input').focus();
+        };
+
+        window.closeModals = function() {
+            document.getElementById('student-login-modal').classList.add('hidden');
+            document.getElementById('student-login-modal').classList.remove('flex');
+            document.getElementById('teacher-login-modal').classList.add('hidden');
+            document.getElementById('teacher-login-modal').classList.remove('flex');
+            document.getElementById('custom-modal').classList.add('hidden');
+            document.getElementById('custom-modal').classList.remove('flex');
+        };
+
+        window.goHome = function() {
+            closeModals();
+            document.getElementById('view-student').classList.add('hidden');
+            document.getElementById('view-teacher').classList.add('hidden');
+            document.getElementById('view-cover').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Login Peserta Didik
+        window.handleStudentLogin = async function(e) {
+            e.preventDefault();
+            const rawName = document.getElementById('student-name-input').value.trim();
+            if (!rawName) return;
+
+            // Buat ID unik berdasarkan nama siswa (normalisasi huruf kecil & spasi)
+            currentStudentId = rawName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+            
+            // Cek apakah siswa sudah pernah masuk sebelumnya
+            if (allStudentsData[currentStudentId]) {
+                currentStudentRecord = allStudentsData[currentStudentId];
+            } else {
+                currentStudentRecord = {
+                    id: currentStudentId,
+                    name: rawName,
+                    kelas: 'Kelas VII / Fase D',
+                    progressStep: 'Membuka Tujuan Pembelajaran',
+                    openedMaterial: false,
+                    completedAwal: false,
+                    gameScore: 0,
+                    akhirSubmitted: false,
+                    akhirScore: null,
+                    akhirAnswers: {},
+                    refleksi: null
+                };
+            }
+
+            await syncStudentProgress({ progressStep: currentStudentRecord.progressStep || 'Membuka Tujuan Pembelajaran' });
+
+            document.getElementById('display-student-name').textContent = rawName;
+            closeModals();
+            document.getElementById('view-cover').classList.add('hidden');
+            document.getElementById('view-teacher').classList.add('hidden');
+            document.getElementById('view-student').classList.remove('hidden');
+
+            // Render konten interaktif siswa
+            renderAsesmenAwal();
+            initGame();
+            renderAsesmenAkhir();
+            restoreStudentSavedState();
+            switchStudentTab('tujuan');
+            showToast(`Selamat datang, ${rawName}! Selamat belajar.`, 'success');
+        };
+
+        // Login Guru dengan PIN 2233
+        window.handleTeacherLogin = function(e) {
+            e.preventDefault();
+            const pin = document.getElementById('teacher-pin-input').value.trim();
+            if (pin === '2233') {
+                closeModals();
+                document.getElementById('view-cover').classList.add('hidden');
+                document.getElementById('view-student').classList.add('hidden');
+                document.getElementById('view-teacher').classList.remove('hidden');
+                renderTeacherTable();
+                showToast('Berhasil masuk ke Dasbor Guru!', 'success');
+            } else {
+                showToast('PIN salah! Hanya guru yang dapat mengakses halaman ini.', 'error');
+                document.getElementById('teacher-pin-input').value = '';
+                document.getElementById('teacher-pin-input').focus();
+            }
+        };
+
+        // Navigasi Tab Siswa
+        window.switchStudentTab = function(tabName) {
+            document.querySelectorAll('.student-tab').forEach(el => el.classList.add('hidden'));
+            const targetTab = document.getElementById(`student-tab-${tabName}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.step-pill').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow');
+            }
+
+            // Catat progres membuka materi
+            const stepLabels = {
+                tujuan: 'Melihat Tujuan Pembelajaran',
+                awal: 'Mengerjakan Asesmen Awal',
+                materi: 'Membaca Materi Pelajaran',
+                game: 'Bermain Game Edukasi',
+                akhir: 'Mengerjakan Asesmen Akhir',
+                refleksi: 'Mengisi Refleksi'
+            };
+            if (currentStudentRecord && !currentStudentRecord.akhirSubmitted) {
+                syncStudentProgress({
+                    progressStep: stepLabels[tabName] || tabName,
+                    openedMaterial: tabName === 'materi' ? true : currentStudentRecord.openedMaterial
+                });
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // 4. LOGIKA ASESMEN AWAL (5 STUDI KASUS + FEEDBACK INSTAN)
+        function renderAsesmenAwal() {
+            const container = document.getElementById('asesmen-awal-container');
+            container.innerHTML = asesmenAwalData.map((item, idx) => `
+                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-2xl flex-shrink-0">
+                            ${item.icon}
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-purple-600 uppercase">Studi Kasus #${item.id}</span>
+                            <p class="font-bold text-slate-800 text-base mt-0.5 leading-relaxed">${item.kasus}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 pl-0 sm:pl-14">
+                        ${item.options.map((opt, optIdx) => `
+                            <button type="button" onclick="selectAwalOption(${idx}, ${optIdx})" 
+                                    id="awal-opt-${idx}-${optIdx}"
+                                    class="awal-opt-group-${idx} w-full text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 transition text-sm font-medium flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold flex-shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+                                <span>${opt.text}</span>
+                            </button>
+                        `).join('')}
+                        <!-- Kotak Feedback Instan -->
+                        <div id="awal-feedback-${idx}" class="hidden mt-3 p-4 rounded-xl text-sm font-medium border-2"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.selectAwalOption = function(qIdx, optIdx) {
+            const item = asesmenAwalData[qIdx];
+            const chosen = item.options[optIdx];
+
+            // Reset style tombol di soal ini
+            document.querySelectorAll(`.awal-opt-group-${qIdx}`).forEach(btn => {
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-amber-500', 'bg-amber-50');
+                btn.classList.add('border-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`awal-opt-${qIdx}-${optIdx}`);
+            const fbBox = document.getElementById(`awal-feedback-${qIdx}`);
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-amber-50', 'border-amber-300', 'text-amber-900');
+
+            if (chosen.correct) {
+                activeBtn.classList.remove('border-slate-200');
+                activeBtn.classList.add('border-emerald-500', 'bg-emerald-50');
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                fbBox.innerHTML = `<div class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-600 text-lg mt-0.5"></i><div><strong>Tanggapan Guru:</strong> ${chosen.feedback}</div></div>`;
+            } else {
+                activeBtn.classList.remove('border-slate-200');
+                activeBtn.classList.add('border-amber-500', 'bg-amber-50');
+                fbBox.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                fbBox.innerHTML = `<div class="flex items-start gap-2"><i class="fas fa-lightbulb text-amber-600 text-lg mt-0.5"></i><div><strong>Tanggapan Guru:</strong> ${chosen.feedback}</div></div>`;
+            }
+        };
+
+        window.saveAsesmenAwalAndNext = async function() {
+            await syncStudentProgress({ completedAwal: true, progressStep: 'Selesai Asesmen Awal' });
+            showToast('Asesmen awal tersimpan! Mari pelajari materinya.', 'success');
+            switchStudentTab('materi');
+        };
+
+        window.markMaterialReadAndNext = async function() {
+            await syncStudentProgress({ openedMaterial: true, progressStep: 'Selesai Membaca Materi' });
+            switchStudentTab('game');
+        };
+
+        // 5. LOGIKA GAME EDUKASI BERGAMBAR ("MISI RUMAH HARMONI")
+        function initGame() {
+            gameCurrentIdx = 0;
+            gameScore = currentStudentRecord?.gameScore || 0;
+            updateGameScoreDisplay();
+            renderGameLevel();
+        }
+
+        function updateGameScoreDisplay() {
+            document.getElementById('game-score-display').textContent = `${gameScore} / 100`;
+        }
+
+        function renderGameLevel() {
+            const arena = document.getElementById('game-arena');
+            if (gameCurrentIdx >= gameLevels.length) {
+                // Layar Kemenangan Game
+                arena.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-6xl animate-bounce">🏆🏡🎉</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">Selamat! Semua Misi Selesai!</h3>
+                        <p class="text-slate-700 max-w-md mx-auto">Kamu berhasil membantu keluarga mewujudkan kehidupan yang harmonis dengan skor akhir:</p>
+                        <div class="inline-block px-8 py-4 rounded-3xl bg-white border-4 border-amber-400 shadow-lg">
+                            <span class="text-4xl font-bold text-amber-600">${gameScore}</span>
+                            <span class="text-slate-500 font-bold"> / 100 Poin</span>
+                        </div>
+                        <div class="pt-4 flex flex-wrap justify-center gap-3">
+                            <button onclick="restartGame()" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow">
+                                <i class="fas fa-redo mr-1"></i> Main Lagi
+                            </button>
+                            <button onclick="switchStudentTab('akhir')" class="btn-3d px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg">
+                                Lanjut ke Asesmen Akhir <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+                }
+                return;
+            }
+
+            gameAnswered = false;
+            const lvl = gameLevels[gameCurrentIdx];
+            arena.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-900 text-xs font-bold">${lvl.title}</span>
+                    <span class="text-xs font-bold text-slate-500">Misi ${gameCurrentIdx + 1} dari ${gameLevels.length}</span>
+                </div>
+
+                <!-- Ilustrasi Visual Cerita -->
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-2 border-sky-100 mb-6">
+                    <div class="text-5xl sm:text-6xl mb-3 tracking-widest">${lvl.sceneIcon}</div>
+                    <p class="text-slate-700 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-3">${lvl.story}</p>
+                    <div class="inline-block px-4 py-2 rounded-xl bg-sky-50 text-sky-900 font-bold text-sm sm:text-base border border-sky-200">
+                        ${lvl.question}
+                    </div>
+                </div>
+
+                <!-- Kartu Pilihan Bergambar -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${lvl.choices.map((ch, idx) => `
+                        <button type="button" onclick="handleGameChoice(${idx})" id="game-choice-${idx}"
+                                class="btn-3d bg-white hover:bg-sky-50 border-2 border-slate-200 rounded-2xl p-5 text-center flex flex-col items-center justify-center gap-3 transition">
+                            <span class="text-4xl">${ch.icon}</span>
+                            <span class="font-bold text-sm text-slate-800 leading-snug">${ch.label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="game-feedback-bar" class="hidden mt-5 p-4 rounded-2xl text-center font-bold text-sm"></div>
+            `;
+        }
+
+        window.handleGameChoice = async function(choiceIdx) {
+            if (gameAnswered) return;
+            gameAnswered = true;
+
+            const lvl = gameLevels[gameCurrentIdx];
+            const chosen = lvl.choices[choiceIdx];
+            const btn = document.getElementById(`game-choice-${choiceIdx}`);
+            const fbBar = document.getElementById('game-feedback-bar');
+            fbBar.classList.remove('hidden');
+
+            if (chosen.isCorrect) {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                gameScore = Math.min(100, (gameCurrentIdx + 1) * 20);
+                updateGameScoreDisplay();
+                fbBar.className = "mt-5 p-4 rounded-2xl text-center font-bold text-sm bg-emerald-100 text-emerald-900 border-2 border-emerald-300";
+                fbBar.innerHTML = `🎉 Hebat! Pilihanmu tepat sekali (+20 Poin)! <button onclick="nextGameLevel()" class="ml-3 px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow">Lanjut Misi <i class="fas fa-arrow-right"></i></button>`;
+                await syncStudentProgress({ gameScore: gameScore });
+            } else {
+                btn.classList.remove('border-slate-200');
+                btn.classList.add('border-rose-500', 'bg-rose-50');
+                fbBar.className = "mt-5 p-4 rounded-2xl text-center font-bold text-sm bg-rose-100 text-rose-900 border-2 border-rose-300";
+                fbBar.innerHTML = `😅 Kurang tepat! Ayo coba pilih tindakan yang lebih harmonis. <button onclick="retryGameLevel()" class="ml-3 px-4 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold shadow">Coba Lagi</button>`;
+            }
+        };
+
+        window.nextGameLevel = function() {
+            gameCurrentIdx++;
+            renderGameLevel();
+        };
+
+        window.retryGameLevel = function() {
+            renderGameLevel();
+        };
+
+        window.restartGame = function() {
+            gameCurrentIdx = 0;
+            gameScore = 0;
+            updateGameScoreDisplay();
+            renderGameLevel();
+        };
+
+        // 6. LOGIKA ASESMEN AKHIR (10 SOAL PILIHAN GANDA + SIMPAN & KIRIM)
+        function renderAsesmenAkhir() {
+            const container = document.getElementById('asesmen-akhir-container');
+            container.innerHTML = asesmenAkhirData.map((item, qIdx) => `
+                <div class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm">
+                    <p class="font-bold text-slate-900 text-base mb-3 leading-relaxed">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.opts.map((optText, oIdx) => `
+                            <label class="cursor-pointer">
+                                <input type="radio" name="akhir-q-${qIdx}" value="${oIdx}" onchange="recordDraftAnswer(${qIdx}, ${oIdx})" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 hover:bg-slate-50 transition text-sm font-medium text-slate-800">
+                                    ${optText}
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.recordDraftAnswer = function(qIdx, oIdx) {
+            akhirDraftAnswers[qIdx] = oIdx;
+        };
+
+        // Memulihkan jawaban draft atau nilai yang sudah pernah dikirim
+        function restoreStudentSavedState() {
+            if (!currentStudentRecord) return;
+            if (currentStudentRecord.akhirAnswers) {
+                akhirDraftAnswers = { ...currentStudentRecord.akhirAnswers };
+                Object.entries(akhirDraftAnswers).forEach(([qIdx, oIdx]) => {
+                    const radio = document.querySelector(`input[name="akhir-q-${qIdx}"][value="${oIdx}"]`);
+                    if (radio) radio.checked = true;
+                });
+            }
+            if (currentStudentRecord.akhirSubmitted) {
+                const banner = document.getElementById('akhir-result-banner');
+                banner.classList.remove('hidden');
+                document.getElementById('akhir-score-badge').textContent = currentStudentRecord.akhirScore;
+            }
+        }
+
+        // Tombol SIMPAN (Menyimpan jawaban sementara)
+        window.saveAsesmenAkhirDraft = async function() {
+            await syncStudentProgress({
+                akhirAnswers: akhirDraftAnswers,
+                progressStep: 'Menyimpan Draft Asesmen Akhir'
+            });
+            showToast('Jawaban berhasil disimpan sementara! Jangan lupa klik Kirim jika sudah selesai.', 'warning');
+        };
+
+        // Konfirmasi sebelum KIRIM
+        window.confirmSubmitAsesmenAkhir = function() {
+            const answeredCount = Object.keys(akhirDraftAnswers).length;
+            if (answeredCount < asesmenAkhirData.length) {
+                showToast(`Baru ${answeredCount} dari 10 soal yang dijawab. Lengkapi semua soal dulu ya!`, 'error');
+                return;
+            }
+
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = 'Kirim Jawaban Asesmen Akhir?';
+            document.getElementById('modal-message').textContent = 'Pastikan kamu sudah memeriksa semua jawabanmu. Nilai akan langsung dikirimkan kepada Ibu Guru Olga Decy, S.Pd.';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('modal-cancel').onclick = closeModals;
+            document.getElementById('modal-confirm').onclick = async () => {
+                closeModals();
+                await submitAsesmenAkhirFinal();
+            };
+        };
+
+        async function submitAsesmenAkhirFinal() {
+            let correctCount = 0;
+            asesmenAkhirData.forEach((item, idx) => {
+                if (Number(akhirDraftAnswers[idx]) === item.ans) {
+                    correctCount++;
+                }
+            });
+
+            const finalScore = correctCount * 10; // Skala 0 - 100
+
+            await syncStudentProgress({
+                akhirAnswers: akhirDraftAnswers,
+                akhirSubmitted: true,
+                akhirScore: finalScore,
+                progressStep: 'Selesai Asesmen Akhir'
+            });
+
+            const banner = document.getElementById('akhir-result-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('akhir-score-badge').textContent = finalScore;
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+            }
+            showToast(`Selamat! Nilai Asesmen Akhir kamu: ${finalScore}. Lanjut isi Refleksi ya!`, 'success');
+        }
+
+        // 7. LOGIKA REFLEKSI PESERTA DIDIK
+        window.submitRefleksi = async function(e) {
+            e.preventDefault();
+            const moodEl = document.querySelector('input[name="refleksi-mood"]:checked');
+            const mood = moodEl ? moodEl.value : 'Senang';
+            const bagian = document.getElementById('refleksi-bagian').value.trim();
+            const aksi = document.getElementById('refleksi-aksi').value.trim();
+
+            const refleksiData = { mood, bagian, aksi };
+            await syncStudentProgress({
+                refleksi: refleksiData,
+                progressStep: 'Selesai Seluruh Pembelajaran & Refleksi'
+            });
+
+            showToast('Terima kasih! Refleksi belajarmu berhasil disimpan.', 'success');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+            }
+        };
+
+        // 8. LOGIKA DASBOR GURU (PROGRES & NILAI PESERTA DIDIK)
+        window.renderTeacherTable = function() {
+            const tbody = document.getElementById('teacher-table-body');
+            const mobileCards = document.getElementById('teacher-mobile-cards');
+            const searchKeyword = (document.getElementById('teacher-search-input')?.value || '').toLowerCase();
+            
+            const studentsList = Object.values(allStudentsData).filter(st => 
+                st.name && st.name.toLowerCase().includes(searchKeyword)
+            );
+
+            // Hitung Statistik
+            const total = Object.keys(allStudentsData).length;
+            const completedList = Object.values(allStudentsData).filter(st => st.akhirSubmitted && st.akhirScore !== null);
+            const avgScore = completedList.length > 0 
+                ? Math.round(completedList.reduce((sum, s) => sum + Number(s.akhirScore), 0) / completedList.length) 
+                : 0;
+
+            document.getElementById('stat-total-students').textContent = total;
+            document.getElementById('stat-completed-students').textContent = completedList.length;
+            document.getElementById('stat-avg-score').textContent = avgScore;
+
+            if (studentsList.length === 0) {
+                const emptyHtml = `
+                    <div class="p-8 text-center text-slate-500 bg-white rounded-2xl border border-slate-200">
+                        <div class="text-4xl mb-2">📋</div>
+                        <div class="font-bold">Belum ada data peserta didik yang masuk.</div>
+                        <p class="text-xs mt-1">Data akan muncul otomatis setelah siswa login menggunakan tombol "Login Peserta Didik".</p>
+                    </div>
+                `;
+                if (mobileCards) mobileCards.innerHTML = emptyHtml;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-0">${emptyHtml}</td></tr>`;
+                return;
+            }
+
+            // Render Kartu Responsif untuk Pengguna HP
+            if (mobileCards) {
+                mobileCards.innerHTML = studentsList.map((st, index) => {
+                    const statusBadge = st.akhirSubmitted 
+                        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold"><i class="fas fa-check-circle"></i> ${st.progressStep}</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold"><i class="fas fa-clock"></i> ${st.progressStep || 'Sedang Belajar'}</span>`;
+
+                    const nilaiDisplay = st.akhirSubmitted && st.akhirScore !== null
+                        ? `<span class="px-3 py-1 rounded-xl font-bold text-sm ${st.akhirScore >= 70 ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">${st.akhirScore}</span>`
+                        : `<span class="text-xs text-slate-400 italic">Belum selesai</span>`;
+
+                    return `
+                        <div class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-sm space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400">#${index + 1}</span>
+                                    <h4 class="font-bold text-base text-slate-900">${st.name}</h4>
+                                    <div class="mt-1">${statusBadge}</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[11px] font-bold text-slate-500 uppercase">Nilai Akhir</div>
+                                    <div class="mt-1">${nilaiDisplay}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                                <span class="text-slate-600 font-semibold">Skor Game: <strong class="text-amber-600">${st.gameScore || 0}</strong></span>
+                                <span class="text-slate-600">${st.refleksi ? `Perasaan: <strong>${st.refleksi.mood}</strong>` : 'Belum refleksi'}</span>
+                            </div>
+                            ${st.refleksi ? `<div class="bg-slate-50 p-2.5 rounded-xl text-xs text-slate-700"><strong>Komitmen:</strong> "${st.refleksi.aksi}"</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Tabel untuk Tablet & PC/Laptop
+            tbody.innerHTML = studentsList.map((st, index) => {
+                const statusBadge = st.akhirSubmitted 
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold"><i class="fas fa-check-circle"></i> ${st.progressStep}</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold"><i class="fas fa-clock"></i> ${st.progressStep || 'Sedang Belajar'}</span>`;
+
+                const nilaiDisplay = st.akhirSubmitted && st.akhirScore !== null
+                    ? `<span class="inline-block px-3.5 py-1 rounded-xl font-bold text-base ${st.akhirScore >= 70 ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">${st.akhirScore}</span>`
+                    : `<span class="text-xs text-slate-400 italic">Belum dikerjakan</span>`;
+
+                const refleksiDisplay = st.refleksi
+                    ? `<div class="text-xs text-slate-700"><strong>Perasaan:</strong> ${st.refleksi.mood}<br><strong>Komitmen:</strong> "${st.refleksi.aksi}"</div>`
+                    : `<span class="text-xs text-slate-400 italic">-</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-4 font-bold text-slate-600">${index + 1}</td>
+                        <td class="p-4">
+                            <div class="font-bold text-slate-900">${st.name}</div>
+                            <div class="text-xs text-slate-500">${st.kelas || 'Kelas VII'}</div>
+                        </td>
+                        <td class="p-4">${statusBadge}</td>
+                        <td class="p-4 text-center font-bold text-amber-600">${st.gameScore || 0}</td>
+                        <td class="p-4 text-center">${nilaiDisplay}</td>
+                        <td class="p-4 max-w-xs">${refleksiDisplay}</td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
